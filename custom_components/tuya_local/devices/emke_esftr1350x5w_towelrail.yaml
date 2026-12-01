@@ -1,0 +1,98 @@
+name: Towel radiator
+# products: id unknown, Emke ESFTR1350X5W electric towel radiator
+# DP mapping verified 2026-12-01 against the Smart Life app.
+# Scene modes are presets that also set temperature (dp 2) and timer (dp 101):
+#   chushi 45C/3h, qingrou 45C/5h, shuimian 50C/6h, hengwen 50C/24h,
+#   honggan 55C/5h, chujun 60C/5h; jiare = plain heating, no scene.
+entities:
+  - entity: climate
+    translation_only_key: heater
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat
+      - id: 2
+        type: integer
+        name: temperature
+        unit: C
+        range:
+          min: 30
+          max: 70
+        mapping:
+          - step: 5
+      - id: 3
+        type: integer
+        name: current_temperature
+      - id: 4
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: jiare
+            value: none
+          - dps_val: qingrou
+            value: comfort
+          - dps_val: shuimian
+            value: sleep
+          - dps_val: chujun
+            value: boost
+          - dps_val: hengwen
+            value: Constant
+          - dps_val: chushi
+            value: Dehumidify
+          - dps_val: honggan
+            value: Dry
+      - id: 9
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: f
+            value: F
+          - value: C
+  - entity: switch
+    name: Eco
+    icon: "mdi:leaf"
+    category: config
+    dps:
+      - id: 6
+        type: boolean
+        name: switch
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 7
+        type: boolean
+        name: lock
+  - entity: switch
+    name: Window check
+    icon: "mdi:window-open-variant"
+    category: config
+    dps:
+      - id: 8
+        type: boolean
+        name: switch
+  - entity: number
+    translation_key: timer
+    category: config
+    dps:
+      - id: 101
+        type: integer
+        name: value
+        unit: h
+        range:
+          min: 1
+          max: 24
+  - entity: sensor
+    translation_key: time_remaining
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 13
+        type: integer
+        name: sensor
+        unit: min
