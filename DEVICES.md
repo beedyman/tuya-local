@@ -35,6 +35,7 @@
 - EF-R Pro electric fireplace
 - ElectriQ MY130 oil radiator
 - Emke Orbrad PTR towel radiator
+- Emke ESFTR1350X5W towel radiator
 - Essentials Smart Home electric bathroom heater
 - ETA 2625 Sole Smart panel heater
 - eTowel Mini04 plus towel rail thermostat
